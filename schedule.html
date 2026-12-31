@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الخطة الزمنية — المقاولات نسخة ٢</title>
+<style>
+  body { font-family: "Segoe UI", Tahoma, sans-serif; line-height: 1.75; color: #1c2430; background: #f6f7f9; margin: 0; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 30px 20px 60px; }
+  h1 { font-size: 27px; margin: 0 0 4px; }
+  .lede { color: #55606e; font-size: 16px; margin: 0 0 18px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #d9dee5; padding-bottom: 5px; }
+  h2 small { font-size: 13.5px; font-weight: 400; color: #55606e; }
+  .nums { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 6px; }
+  .num { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 10px 18px; min-width: 150px; }
+  .num b { display: block; font-size: 24px; line-height: 1.3; }
+  .num span { font-size: 14px; color: #55606e; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin: 8px 0; }
+  th, td { border: 1px solid #d9dee5; padding: 7px 10px; text-align: right; vertical-align: top; font-size: 15px; }
+  th { background: #eef1f5; font-size: 14px; }
+  td.c { text-align: center; white-space: nowrap; }
+  td.t { font-weight: 600; }
+  .S { color: #1a7f37; font-weight: 600; }
+  .M { color: #a35c00; font-weight: 600; }
+  .L { color: #b3261e; font-weight: 600; }
+  tr.sum td { background: #eef1f5; font-weight: 700; }
+  .note { background: #fff; border: 1px solid #d9dee5; border-right: 4px solid #a35c00; padding: 10px 16px; margin-top: 14px; font-size: 14.5px; color: #3a4553; }
+  .note ul { margin: 4px 0; padding-right: 20px; }
+  @media print { body { background: #fff; } .wrap { padding: 0; } h2 { break-after: avoid; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>الخطة الزمنية — المقاولات نسخة ٢</h1>
+<p class="lede">٦٩ بندًا للتنفيذ في ثلاثة إصدارات، بترتيب التنفيذ. لكل بند حجمه ومدته وموقعه على الخط الزمني.</p>
+
+<div class="nums" id="nums"></div>
+
+<h2>أساس الحساب</h2>
+<table>
+  <tr><th>حجم البند</th><th>معناه</th><th>أقل مدة</th><th>المتوقع</th><th>أقصى مدة</th></tr>
+  <tr><td class="S">صغير</td><td>سجل وشاشة إدخال وتنبيهات</td><td class="c">يوم</td><td class="c">يوم ونصف</td><td class="c">يومان</td></tr>
+  <tr><td class="M">متوسط</td><td>شاشة بدورة اعتماد وربط بشاشات أخرى</td><td class="c">٣ أيام</td><td class="c">٤ أيام</td><td class="c">٥ أيام</td></tr>
+  <tr><td class="L">كبير</td><td>فيه محاسبة أو تكامل مع نظام خارجي أو أكثر من شاشة</td><td class="c">١٠ أيام</td><td class="c">١٢ يومًا</td><td class="c">١٥ يومًا</td></tr>
+</table>
+<div class="note">
+<ul>
+  <li>فريق التنفيذ: أحمد يقود ويقرّر ويجرّب، وكلود يكتب الكود. تفرّغ كامل، ٥ أيام عمل في الأسبوع، ٢٠ يوم عمل في الشهر.</li>
+  <li>مدة كل بند تشمل: تصميم الشاشة وقراراتها، البناء، التجربة على قاعدة الاختبار، المراجعة، الدمج، وتصحيح ما يظهر بعده.</li>
+  <li>لا يشمل: أعمالًا أخرى تدخل على الفريق أثناء التنفيذ، ولا دعم العملاء على ما يُسلَّم.</li>
+  <li>الأحجام تقدير أولي من وصف كل بند، ويُعاد قياس كل بند عند كتابة تصميمه.</li>
+</ul>
+</div>
+
+<div id="phases"></div>
+
+<h2>الإجمالي</h2>
+<table id="total"></table>
+
+</div>
+<script>
+const D = { S:[1,1.5,2], M:[3,4,5], L:[10,12,15] };
+const NAME = { S:"صغير", M:"متوسط", L:"كبير" };
+const PHASES = [
+ { title:"الإصدار الأول: السجلات والأساسيات", why:"بنود سريعة تظهر نتيجتها للعميل بسرعة، ومعها الأساس الذي تُبنى عليه بنود التكلفة لاحقًا.", items:[
+  [7,"هيكل موحّد للبند","M","أساس لكل بنود التكلفة والربحية"],
+  [1,"أوامر التغيير","M",""],
+  [3,"سجل المحتجزات","S",""],
+  [2,"خطابات الضمان","S",""],
+  [47,"وثائق التأمين","S",""],
+  [68,"رخص وتصاريح المشروع","S",""],
+  [6,"التسليم وفترة الضمان","S",""],
+  [4,"الغرامات وتمديد المدة","M",""],
+  [5,"المطالبات والإخطارات","M",""],
+  [61,"أعمال باليومية","S",""],
+  [34,"تتبّع المستخلص","S",""],
+  [52,"مخالصات الباطن","S",""],
+  [15,"تأهيل الباطن","M",""],
+  [20,"التقرير اليومي","M","أساس للخطة الأسبوعية وتكلفة العمالة"],
+  [57,"صور الموقع الدورية","S",""],
+  [45,"محاضر الاجتماعات","S",""],
+  [44,"سجل المخاطر","S",""],
+  [64,"الدروس المستفادة","S",""],
+  [13,"طلب مواد من الموقع","M",""],
+  [62,"بونات النقل","S",""],
+  [69,"صب الخرسانة ونتائج المعامل","S",""],
+  [28,"بنك الأسعار الداخلي","S",""],
+  [66,"سابقة الأعمال وملف التصنيف","S",""],
+  [55,"أصول المبنى للتسليم","S",""],
+  [58,"تأهيل العمالة ودخول الموقع","S",""],
+  [59,"الاستدامة","S",""],
+  [67,"المحتوى المحلي","S",""]
+ ]},
+ { title:"الإصدار الثاني: التكلفة والمواد والباطن والمعدات", why:"البنود المتوسطة التي تربط المقاولات بالمشتريات والمخازن والأصول والرواتب.", items:[
+  [8,"الموازنة مقابل الفعلي","M","بعد ٧"],
+  [9,"الارتباطات","M","بعد ٨"],
+  [40,"ربحية البند","M","بعد ٧ و٨"],
+  [41,"تنبيهات الانحراف","S","بعد ٨"],
+  [32,"ربط الصرف بالبند","M","بعد ٧"],
+  [12,"تسوية المواد","M","بعد ٣٢"],
+  [33,"تحويل مواد وجرد المشروع","M",""],
+  [31,"طلب شراء من المخطط","M","بعد ١٣"],
+  [14,"طلب عروض أسعار إلكتروني","M",""],
+  [60,"تتبّع التوريدات","M",""],
+  [16,"الخصومات العكسية","M",""],
+  [35,"ربط صرف الباطن بالتحصيل","M",""],
+  [37,"مواد مسلَّمة للباطن","M","بعد ٣٢"],
+  [17,"تأجير المعدات داخليًّا","M",""],
+  [18,"معدات مؤجَّرة من الغير","M",""],
+  [38,"إهلاك وحركة الأصول","M",""],
+  [50,"عهد العدد والشدات","M",""],
+  [19,"تكلفة العمالة على البند","M","بعد ٢٠"],
+  [54,"تخطيط القوى العاملة","M",""],
+  [49,"الخطة الأسبوعية","M","بعد ٢٠"],
+  [27,"بنك الأنشطة","M",""],
+  [46,"حصر الكميات ودفتر الحصر","M",""],
+  [63,"الأعمال الخطية بالمحطات","M",""],
+  [70,"التصنيع المسبق","M",""],
+  [56,"نماذج بلا برمجة","M",""],
+  [71,"التوقيع الإلكتروني","M",""],
+  [65,"مقارنة أداء المشاريع ورضا العميل","S","بعد ٤٠"]
+ ]},
+ { title:"الإصدار الثالث: البنود الكبيرة", why:"بنود فيها محاسبة أو تكامل خارجي أو أكثر من شاشة، وتعتمد على ما سبقها.", items:[
+  [30,"مخطط التنفيذ","L","أساس للتدفق النقدي والقيمة المكتسبة"],
+  [10,"التدفق النقدي","L","بعد ٨ و٩ و٣٠"],
+  [39,"القيمة المكتسبة","L","بعد ٨ و٣٠"],
+  [11,"الإيراد بنسبة الإتمام","L","بعد ٨"],
+  [36,"فروق الأسعار","L",""],
+  [48,"الائتلاف","L",""],
+  [23,"المناقصات","L",""],
+  [22,"الجودة والمستندات الفنية","L",""],
+  [53,"مراقبة المستندات والمراسلات","L",""],
+  [51,"الملاحظات على المخطط","L","بعد ٥٣"],
+  [43,"السلامة","L",""],
+  [24,"بوابة العميل والمقاول","L",""],
+  [42,"موبايل الموقع","L","بعد ٢٠ و١٣"],
+  [25,"ربط Primavera و BIM","L","بعد ٣٠"],
+  [26,"ذكاء اصطناعي","L","آخر بند: يعتمد على بيانات كل ما سبق"]
+ ]}
+];
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(".", "٫");
+const months = d => Math.round(d / 20 * 10) / 10;
+let cum = 0, tot = [0,0,0], count = 0, rows = "", html = "";
+PHASES.forEach((p, i) => {
+  let s = [0,0,0], body = "";
+  p.items.forEach(([n, t, z, dep]) => {
+    const d = D[z]; s = s.map((v, k) => v + d[k]); cum += d[1]; count++;
+    body += `<tr><td class="c">${ar(n)}</td><td class="t">${t}</td><td class="c ${z}">${NAME[z]}</td><td class="c">${ar(d[1])}</td><td class="c">الشهر ${ar(Math.max(1, Math.ceil(cum / 20)))}</td><td>${dep}</td></tr>`;
+  });
+  tot = tot.map((v, k) => v + s[k]);
+  html += `<h2>${p.title} <small>${ar(p.items.length)} بندًا · ${ar(s[1])} يوم عمل · نحو ${ar(months(s[1]))} شهر</small></h2><p class="lede">${p.why}</p>
+  <table><tr><th>#</th><th>البند</th><th>الحجم</th><th>أيام</th><th>ينتهي في</th><th>ملاحظة الترتيب</th></tr>${body}
+  <tr class="sum"><td colspan="3">مجموع الإصدار</td><td class="c">${ar(s[1])}</td><td colspan="2">من ${ar(s[0])} إلى ${ar(s[2])} يوم عمل</td></tr></table>`;
+  rows += `<tr><td class="t">${p.title}</td><td class="c">${ar(p.items.length)}</td><td class="c">${ar(s[0])}</td><td class="c">${ar(s[1])}</td><td class="c">${ar(s[2])}</td><td class="c">${ar(months(s[1]))}</td></tr>`;
+});
+document.getElementById("phases").innerHTML = html;
+document.getElementById("total").innerHTML = `<tr><th>الإصدار</th><th>البنود</th><th>أقل (يوم)</th><th>المتوقع (يوم)</th><th>أقصى (يوم)</th><th>المتوقع (شهر)</th></tr>${rows}
+  <tr class="sum"><td>الإجمالي</td><td class="c">${ar(count)}</td><td class="c">${ar(tot[0])}</td><td class="c">${ar(tot[1])}</td><td class="c">${ar(tot[2])}</td><td class="c">${ar(months(tot[1]))}</td></tr>`;
+document.getElementById("nums").innerHTML =
+  `<div class="num"><b>${ar(count)}</b><span>بندًا للتنفيذ</span></div>
+   <div class="num"><b>${ar(months(tot[1]))} شهر</b><span>المدة المتوقعة</span></div>
+   <div class="num"><b>${ar(months(tot[0]))} – ${ar(months(tot[2]))}</b><span>أقل وأقصى مدة بالشهور</span></div>
+   <div class="num"><b>٣</b><span>إصدارات</span></div>`;
+</script>
+</body>
+</html>
